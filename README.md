@@ -26,7 +26,7 @@ In a tree the upper median is 1 or 2, and it is 2 exactly when leaves are not a 
 
 | File | Contents |
 |---|---|
-| `Challenge.lean` | Statement and definitions; the proof is `sorry` |
+| `Challenge.lean` | Statement and definitions, with the proof deliberately omitted (Palomar's challenge format); the proof is in `Solution.lean` |
 | `Solution.lean` | The complete proof |
 | `W377/Tree.lean` | General lemmas on trees and total domination, copied from the companion Conjecture 380 formalisation |
 | `W377/Median.lean` | Order statistics of a sorted multiset |
