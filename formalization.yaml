@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II, Conjecture 377: total domination of trees, isolated maximum-degree vertices and the upper median degree"
+  description: >-
+    A Lean 4 / Mathlib proof of Conjecture 377 of E. DeLaViña's "Written on the Wall II"
+    (a conjecture of the computer program Graffiti.pc, posed 18 Feb 2009, status O): every tree T
+    on n > 2 vertices satisfies γ_t(T) ≥ (number of isolates of the subgraph induced by the
+    maximum-degree vertices) + (upper median of the degree sequence). Writing k for the number of
+    isolated maximum-degree vertices, the proof shows γ_t ≥ k + 1 from the edge count of a tree and
+    the bound n ≤ γ_t·Δ, and γ_t ≥ k + 2 when leaves are not a majority (upper median 2), using a
+    Chellali–Haynes type double-counting bound for Δ ≥ 4 and an exact domination count with a short
+    case analysis (ending in 4- or 5-cycles) for Δ = 3.
+  authors:
+    - "Ari Gilchrist"
+  responsible_maintainers:
+    - "Ari Gilchrist"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Proof of Written on the Wall II Conjecture 377"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      First presentation of this proof, given in this repository (PROOF.md and the Lean
+      development). A search on 28 Nov 2026 of the Palomar registry, the formal-conjectures
+      repository (files, issues and pull requests), GitHub, the AI Village graffiti-verification
+      repository, the Kuber WOWII catalogue and the web found no earlier proof or refutation; the
+      conjecture is listed as open on the WOWII page (Wayback snapshot of July 2026). Novelty
+      beyond that search is not established.
+  - title: "Written on the Wall II (Conjectures of Graffiti.pc), Conjecture 377"
+    authors: ["Ermelinda DeLaViña"]
+    contributors:
+      - name: "Graffiti.pc"
+        role: "computer program that generated the conjecture"
+    id: "http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html"
+    type: "web discussion"
+    location: "Conjecture 377 (Feb. 18, 2009)"
+    relationship: "background"
+    note: "Source of the conjecture and of the definitions used (total domination number, upper median)."
+    author_endorsement: "not-contacted"
+  - title: "Total and paired-domination numbers of a tree"
+    authors: ["Mustapha Chellali", "Teresa W. Haynes"]
+    type: "paper"
+    relationship: "background"
+    note: >-
+      The lower bound 2γ_t(T) ≥ n − L + 2 for trees, which is re-derived here by a self-contained
+      double-counting argument; the paper is not used directly.
+
+related_formalizations: []
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C05", "05C07"]
+
+status:
+  scope: "Complete proof of WOWII Conjecture 377 as formalised in Challenge.lean."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "WrittenOnTheWallII.GraphConjecture377.conjecture377"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code (VS Code extension)"
+      tool_setup: >-
+        Interactive agent session with shell access: Python/networkx and nauty gentreeg for
+        exhaustive computer search over trees, web search for the literature check, and the local
+        Lean/Lake toolchain for compiling the formalisation.
+      cost:
+        wall_time: "a few hours within a longer interactive session (28 November 2026)"
+        spend_usd: "subscription-based usage"
+        hardware: "API-only model; a laptop for Lean builds and computer search"
+      prompting_notes: >-
+        The human asked the agent to find genuinely open problems and prove them in Lean,
+        after checking that nobody had done them yet. The agent selected the problem, checked its
+        status, found the proof (with computer exploration of tight cases), wrote PROOF.md and the
+        Lean development.
+  spend_usd: "subscription-based usage"
+  notes: >-
+    The mathematics and the Lean code were produced by an AI agent; the human author directed
+    the work. The statement was also checked exhaustively on all trees with at most 19 vertices.
+
+fidelity:
+  divergences: >-
+    The conjecture is not in google-deepmind/formal-conjectures, so the statement in
+    Challenge.lean was written for this project, following the WOWII glossary: γ_t is the least
+    size of a set D with every vertex adjacent to a vertex of D; M is the set of vertices of degree
+    equal to Mathlib's maxDegree; the number of isolates of ⟨M⟩ counts vertices of M with no
+    neighbour in M; the upper median is the entry of 0-based index ⌊n/2⌋ of the sorted degree
+    list, which is the median d_{(n+1)/2} for odd n and the upper median d_{n/2+1} for even n.
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: >-
+    The Lean proof compiles with no sorry, and #print axioms reports only propext,
+    Classical.choice and Quot.sound. The elaborated Challenge and Solution statements and
+    definitions (with pp.all) were compared textually and are identical.
+
+alignment:
+  namespace: "WrittenOnTheWallII.GraphConjecture377"
+  statements:
+    - source: "WOWII Conjecture 377"
+      lean: "WrittenOnTheWallII.GraphConjecture377.conjecture377"
+      module: "Challenge / Solution"
+      status: "proved"
+
+acknowledgements: >-
+  The proof (informal and formal) was found and written by Claude Opus 5.5 (Anthropic), working
+  as an agent in Claude Code under the direction of Ari Gilchrist; Claude is credited here and in
+  automation.methods because Palomar reserves the authors field for humans. Some general lemmas
+  are shared with the companion formalisation of WOWII Conjecture 380.

@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["WrittenOnTheWallII.GraphConjecture377.conjecture377"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
